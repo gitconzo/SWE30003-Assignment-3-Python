@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Products</title></head>
+<body>
+    <h1>Manage Products</h1>
+    <form method="post">
+        Name: <input type="text" name="name"><br>
+        Price: <input type="number" name="price" step="0.01"><br>
+        Quantity: <input type="number" name="quantity"><br>
+        Category: <input type="text" name="category"><br>
+        <input type="submit" value="Add Product">
+        <p>test test</p>
+    </form>
+    <h2>Existing Products</h2>
+    {% if products %}
+        <ul>
+        {% for product in products %}
+            <li>{{ product.name }} - ${{ product.price }} (Stock: {{ product.quantity }})</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

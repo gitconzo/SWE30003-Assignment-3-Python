@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Products – Your Local Shop{% endblock %}
+
+{% block content %}
+  <h1>Products</h1>
+
+  {% if products %}
+    <div class="products-list">
+      {% for p in products %}
+        <div class="product-card">
+          <h3>{{ p.name }}</h3>
+          {% if p.category %}
+            <span class="badge">{{ p.category }}</span>
+          {% endif %}
+          <p>${{ '%.2f' % p.price }}</p>
+          <p>In stock: {{ p.quantity }}</p>
+          <form action="{{ url_for('add_to_cart_no_id') }}" method="post">
+            <input type="hidden" name="product_id" value="{{ p.product_id }}">
+            <input type="number" name="quantity" value="1" min="1" max="{{ p.quantity }}">
+            <button type="submit">Add to cart</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No products available.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register</title></head>
+<body>
+    <form method="post">
+        Name: <input type="text" name="name"><br>
+        Email: <input type="email" name="email"><br>
+        Password: <input type="password" name="password"><br>
+        Address: <input type="text" name="address"><br>
+        <input type="submit" value="Register">
+    </form>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>
